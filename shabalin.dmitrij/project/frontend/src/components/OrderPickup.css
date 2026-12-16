@@ -23,7 +23,7 @@
   background: #ffe3f4;
 }
 
-.pickup__qr-btn {
+.pickup-qr-btn {
   flex: none;
   padding: 8px;
   border-radius: 16px;
@@ -32,37 +32,37 @@
   transition: box-shadow 0.15s;
 }
 
-.pickup__qr-btn:hover {
-  box-shadow: 0 6px 16px rgba(12, 54, 138, 0.18);
+.pickup-qr-btn:hover {
+  box-shadow: 0 6px 16px rgb(12 54 138 / 0.18);
 }
 
-.pickup__qr-btn:focus-visible {
+.pickup-qr-btn:focus-visible {
   box-shadow: 0 0 0 3px var(--blue-light);
 }
 
-.pickup__info {
+.pickup-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
 }
 
-.pickup__title {
+.pickup-title {
   font-size: 20px;
   font-weight: 500;
   line-height: 1.4;
 }
 
-.pickup__text {
+.pickup-text {
   margin-top: 4px;
 }
 
-.pickup__code {
+.pickup-code {
   margin-top: 12px;
   font-size: 16px;
 }
 
-.pickup__code strong {
+.pickup-code strong {
   margin-left: 6px;
   font-size: 24px;
   font-weight: 500;
@@ -70,13 +70,13 @@
   color: var(--blue-dark);
 }
 
-.pickup__hint {
+.pickup-hint {
   margin-top: 4px;
   font-size: 14px;
   color: var(--text-normal);
 }
 
-.pickup__open {
+.pickup-open {
   margin-top: 16px;
 }
 
@@ -101,7 +101,7 @@
   font-weight: 500;
 }
 
-.pickup-done__icon {
+.pickup-done-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -119,17 +119,17 @@
   text-align: center;
 }
 
-.pickup-modal .dialog__title {
+.pickup-modal .dialog-title {
   padding: 0 24px;
 }
 
-.pickup-modal__qr {
+.pickup-modal-qr {
   display: flex;
   justify-content: center;
   margin-top: 24px;
 }
 
-.pickup-modal__code {
+.pickup-modal-code {
   display: flex;
   flex-direction: column;
   margin-top: 16px;
@@ -137,13 +137,13 @@
   color: var(--text-normal);
 }
 
-.pickup-modal__code strong {
+.pickup-modal-code strong {
   font-size: 36px;
   font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--blue-dark);
 }
 
-.pickup-modal__actions {
+.pickup-modal-actions {
   justify-content: space-between;
 }

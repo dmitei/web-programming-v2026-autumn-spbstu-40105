@@ -10,7 +10,7 @@
   --green: #00e398;
   --yellow: #ffec41;
   --star: #ffd92e;
-  --text-dark: #000000;
+  --text-dark: #000;
   --text-normal: #484848;
   --text-light: #7b7b7b;
   --text-ultralight: #b9b9b9;
@@ -19,8 +19,7 @@
   --bg-soft: #f3f6fa;
   --bg-card: #eceff3;
   --bg-gray: #f5f5f5;
-  --white: #ffffff;
-
+  --white: #fff;
   --container: 1240px;
   --radius: 8px;
 }
@@ -39,7 +38,7 @@ body {
 
 body {
   min-width: 1300px;
-  font-family: 'Rubik', Arial, sans-serif;
+  font-family: Rubik, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-dark);
@@ -47,7 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#root {
+.app-root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -113,7 +112,7 @@ ul {
   height: 1px;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 

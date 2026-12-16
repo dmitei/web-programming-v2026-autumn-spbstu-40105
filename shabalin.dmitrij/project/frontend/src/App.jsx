@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import {useEffect} from 'react';
+import {Link, Navigate, Route, Routes, useLocation} from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import { useAuth } from './context/AuthContext.jsx';
+import {useAuth} from './context/AuthContext.jsx';
 import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import CatalogPage from './pages/CatalogPage.jsx';
@@ -11,16 +11,26 @@ import AccountPage from './pages/AccountPage.jsx';
 import PickupPage from './pages/PickupPage.jsx';
 
 // Каталог и корзина доступны только после входа, иначе — редирект на страницу логина
-function ProtectedRoute({ children }) {
-  const { user, checking } = useAuth();
+function ProtectedRoute({children}) {
+  const {user, checking} = useAuth();
   const location = useLocation();
-  if (checking) return <main className="page-loader">Загрузка…</main>;
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  if (checking) {
+    return <main className="page-loader">Загрузка…</main>;
+  }
+  if (!user) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{from: location.pathname + location.search}}
+      />
+    );
+  }
   return children;
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const {pathname} = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -31,8 +41,10 @@ function NotFound() {
   return (
     <main className="container page-loader">
       <h1 className="page-title">Страница не найдена</h1>
-      <p style={{ margin: '16px 0 32px' }}>Возможно, она была удалена или вы ошиблись адресом.</p>
-      <Link to="/" className="btn btn--blue">
+      <p style={{margin: '16px 0 32px'}}>
+        Возможно, она была удалена или вы ошиблись адресом.
+      </p>
+      <Link to="/" className="btn btn-blue">
         На главную
       </Link>
     </main>
@@ -40,7 +52,7 @@ function NotFound() {
 }
 
 export default function App() {
-  const { checking } = useAuth();
+  const {checking} = useAuth();
 
   return (
     <>

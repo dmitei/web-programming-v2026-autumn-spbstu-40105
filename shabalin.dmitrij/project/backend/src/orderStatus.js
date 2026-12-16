@@ -9,7 +9,8 @@
 //
 // Если у заказа в orders.json явно указано поле "status", используется оно,
 // так статус можно выставить вручную, отредактировав файл.
-const crypto = require('crypto');
+import crypto from 'node:crypto';
+import process from 'node:process';
 
 const STATUSES = [
   {key: 'assembling', label: 'Собираем'},
@@ -26,20 +27,25 @@ function getOrderStatus(order, now = Date.now()) {
   const created = new Date(order.createdAt).getTime();
   const manualIndex = STATUSES.findIndex((s) => s.key === order.status);
   let index;
-  if (order.receivedAt) index = 3;
-  else if (manualIndex >= 0) index = manualIndex;
-  else
+  if (order.receivedAt) {
+    index = 3;
+  } else if (manualIndex >= 0) {
+    index = manualIndex;
+  } else {
     index = Math.min(
       LAST_AUTO,
       Math.max(0, Math.floor((now - created) / STEP_MS)),
     );
+  }
 
   const steps = STATUSES.map((s, i) => {
     let at = null;
     if (i <= index) {
-      if (i === 3)
+      if (i === 3) {
         at = order.receivedAt || new Date(created + 3 * STEP_MS).toISOString();
-      else at = new Date(created + i * STEP_MS).toISOString();
+      } else {
+        at = new Date(created + i * STEP_MS).toISOString();
+      }
     }
     return {
       key: s.key,
@@ -72,16 +78,20 @@ function qrPayload(order) {
 function parsePickupInput({qr, orderId, code}) {
   if (typeof qr === 'string' && qr.trim()) {
     const m = qr.trim().match(/^GADGETHUB:(\d{1,9}):(\d{6})$/);
-    if (!m) return null;
+    if (!m) {
+      return null;
+    }
     return {orderId: Number(m[1]), code: m[2]};
   }
   const id = Number(orderId);
   const c = String(code ?? '').trim();
-  if (!Number.isInteger(id) || id <= 0 || !/^\d{6}$/.test(c)) return null;
+  if (!Number.isInteger(id) || id <= 0 || !/^\d{6}$/.test(c)) {
+    return null;
+  }
   return {orderId: id, code: c};
 }
 
-module.exports = {
+export {
   STATUSES,
   getOrderStatus,
   generatePickupCode,

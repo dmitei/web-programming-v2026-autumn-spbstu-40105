@@ -1,7 +1,12 @@
-import { useRef, useState } from 'react';
-import { Checkbox, Radio, Select, TextField } from '../../components/Controls.jsx';
-import { useCart } from '../../context/CartContext.jsx';
-import { api } from '../../api.js';
+import {useRef, useState} from 'react';
+import {
+  Checkbox,
+  Radio,
+  Select,
+  TextField,
+} from '../../components/Controls.jsx';
+import {useCart} from '../../context/CartContext.jsx';
+import {api} from '../../api.js';
 import {
   PHONE_TEMPLATE,
   formatPhone,
@@ -12,8 +17,8 @@ import {
 } from '../../utils/validation.js';
 
 const PAYMENT_OPTIONS = [
-  { value: 'card', label: 'По карте' },
-  { value: 'cash', label: 'Наличными' },
+  {value: 'card', label: 'По карте'},
+  {value: 'cash', label: 'Наличными'},
 ];
 
 // Подсказки-шаблоны под полями (показываются, пока нет ошибки)
@@ -30,7 +35,9 @@ function validateField(field, values) {
     case 'email':
       return validateEmail(values.email);
     case 'address':
-      return values.delivery === 'delivery' ? validateAddress(values.address) : '';
+      return values.delivery === 'delivery'
+        ? validateAddress(values.address)
+        : '';
     default:
       return '';
   }
@@ -38,7 +45,7 @@ function validateField(field, values) {
 
 const FIELDS = ['phone', 'email', 'address'];
 
-export default function OrderForm({ lines, onSuccess }) {
+export default function OrderForm({lines, onSuccess}) {
   const cart = useCart();
   const [values, setValues] = useState({
     phone: '',
@@ -52,21 +59,25 @@ export default function OrderForm({ lines, onSuccess }) {
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
-  const refs = { phone: useRef(null), email: useRef(null), address: useRef(null) };
+  const refs = {
+    phone: useRef(null),
+    email: useRef(null),
+    address: useRef(null),
+  };
 
   const set = (field, value) => {
-    const next = { ...values, [field]: value };
+    const next = {...values, [field]: value};
     setValues(next);
     // Если поле уже проверялось, перепроверяем его прямо во время ввода
     if (touched[field] || errors[field]) {
-      setErrors((er) => ({ ...er, [field]: validateField(field, next) }));
+      setErrors((er) => ({...er, [field]: validateField(field, next)}));
     }
   };
 
   // Проверка поля при уходе из него
   const blur = (field) => () => {
-    setTouched((t) => ({ ...t, [field]: true }));
-    setErrors((er) => ({ ...er, [field]: validateField(field, values) }));
+    setTouched((t) => ({...t, [field]: true}));
+    setErrors((er) => ({...er, [field]: validateField(field, values)}));
   };
 
   const onSubmit = async (e) => {
@@ -74,10 +85,12 @@ export default function OrderForm({ lines, onSuccess }) {
     const found = {};
     for (const f of FIELDS) {
       const msg = validateField(f, values);
-      if (msg) found[f] = msg;
+      if (msg) {
+        found[f] = msg;
+      }
     }
     setErrors(found);
-    setTouched({ phone: true, email: true, address: true });
+    setTouched({phone: true, email: true, address: true});
     setServerError('');
     const firstInvalid = FIELDS.find((f) => found[f]);
     if (firstInvalid) {
@@ -91,23 +104,30 @@ export default function OrderForm({ lines, onSuccess }) {
         phone: formatPhone(values.phone),
         email: values.email.trim(),
         delivery: values.delivery,
-        address: values.delivery === 'delivery' ? values.address.trim().replace(/\s+/g, ' ') : '',
+        address:
+          values.delivery === 'delivery'
+            ? values.address.trim().replace(/\s+/g, ' ')
+            : '',
         payment: values.payment,
         packaging: values.packaging,
-        items: lines.map((l) => ({ id: l.good.id, quantity: l.qty })),
+        items: lines.map((l) => ({id: l.good.id, quantity: l.qty})),
       });
       cart.clear(); // после оформления заказа корзина в localStorage очищается
       onSuccess(order);
     } catch (err) {
-      if (err.data?.fields) setErrors(err.data.fields);
-      setServerError(err.status === 401 ? 'Сессия истекла — войдите снова' : err.message);
+      if (err.data?.fields) {
+        setErrors(err.data.fields);
+      }
+      setServerError(
+        err.status === 401 ? 'Сессия истекла — войдите снова' : err.message,
+      );
       setSubmitting(false);
     }
   };
 
   return (
     <form className="order-form" onSubmit={onSubmit} noValidate>
-      <div className="order-form__row">
+      <div className="order-form-row">
         <TextField
           ref={refs.phone}
           label="Телефон"
@@ -124,8 +144,13 @@ export default function OrderForm({ lines, onSuccess }) {
             const raw = e.target.value;
             const deleting = raw.length < values.phone.length;
             let digits = phoneDigits(raw);
-            if (deleting && digits === phoneDigits(values.phone)) digits = digits.slice(0, -1);
-            set('phone', deleting && digits.length <= 1 ? '' : formatPhone(digits));
+            if (deleting && digits === phoneDigits(values.phone)) {
+              digits = digits.slice(0, -1);
+            }
+            set(
+              'phone',
+              deleting && digits.length <= 1 ? '' : formatPhone(digits),
+            );
           }}
           onBlur={blur('phone')}
           error={errors.phone}
@@ -147,12 +172,22 @@ export default function OrderForm({ lines, onSuccess }) {
         />
       </div>
 
-      <fieldset className="order-form__radios">
+      <fieldset className="order-form-radios">
         <legend className="visually-hidden">Способ получения</legend>
-        <Radio name="delivery" value="pickup" checked={values.delivery === 'pickup'} onChange={(v) => set('delivery', v)}>
+        <Radio
+          name="delivery"
+          value="pickup"
+          checked={values.delivery === 'pickup'}
+          onChange={(v) => set('delivery', v)}
+        >
           Самовывоз
         </Radio>
-        <Radio name="delivery" value="delivery" checked={values.delivery === 'delivery'} onChange={(v) => set('delivery', v)}>
+        <Radio
+          name="delivery"
+          value="delivery"
+          checked={values.delivery === 'delivery'}
+          onChange={(v) => set('delivery', v)}
+        >
           Доставка
         </Radio>
       </fieldset>
@@ -160,7 +195,7 @@ export default function OrderForm({ lines, onSuccess }) {
       {values.delivery === 'delivery' && (
         <TextField
           ref={refs.address}
-          className="order-form__address"
+          className="order-form-address"
           label="Адрес доставки"
           required
           name="address"
@@ -175,15 +210,27 @@ export default function OrderForm({ lines, onSuccess }) {
         />
       )}
 
-      <Select label="Способ оплаты" value={values.payment} options={PAYMENT_OPTIONS} onChange={(v) => set('payment', v)} />
+      <Select
+        label="Способ оплаты"
+        value={values.payment}
+        options={PAYMENT_OPTIONS}
+        onChange={(v) => set('payment', v)}
+      />
 
-      <Checkbox checked={values.packaging} onChange={(v) => set('packaging', v)}>
+      <Checkbox
+        checked={values.packaging}
+        onChange={(v) => set('packaging', v)}
+      >
         Нужна упаковка
       </Checkbox>
 
-      {serverError && <p className="order-form__error">{serverError}</p>}
+      {serverError && <p className="order-form-error">{serverError}</p>}
 
-      <button type="submit" className="btn btn--blue order-form__submit" disabled={submitting}>
+      <button
+        type="submit"
+        className="btn btn-blue order-form-submit"
+        disabled={submitting}
+      >
         {submitting ? 'Оформляем…' : 'Оформить заказ'}
       </button>
     </form>

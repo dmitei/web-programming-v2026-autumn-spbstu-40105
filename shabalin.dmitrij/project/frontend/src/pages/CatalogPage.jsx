@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Checkbox } from '../components/Controls.jsx';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {Checkbox} from '../components/Controls.jsx';
 import Pagination from '../components/Pagination.jsx';
 import PriceRange from '../components/PriceRange.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import ProductModal from '../components/ProductModal.jsx';
-import { useGoods } from '../context/GoodsContext.jsx';
+import {useGoods} from '../context/GoodsContext.jsx';
 import './CatalogPage.css';
 
 const PAGE_SIZE = 9;
@@ -41,10 +41,10 @@ const COLOR_ORDER = [
 
 // Варианты сортировки. Для «Новые» и «Популярные» повторный клик меняет направление.
 const SORTS = [
-  { key: 'new', label: 'Новые', toggle: true },
-  { key: 'popular', label: 'Популярные', toggle: true },
-  { key: 'cheap', label: 'Подешевле' },
-  { key: 'expensive', label: 'Подороже' },
+  {key: 'new', label: 'Новые', toggle: true},
+  {key: 'popular', label: 'Популярные', toggle: true},
+  {key: 'cheap', label: 'Подешевле'},
+  {key: 'expensive', label: 'Подороже'},
 ];
 
 function ordered(values, order) {
@@ -52,16 +52,20 @@ function ordered(values, order) {
   return set.sort((a, b) => {
     const ia = order.indexOf(a);
     const ib = order.indexOf(b);
-    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.localeCompare(b);
+    return (
+      (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.localeCompare(b)
+    );
   });
 }
 
-function sortGoods(list, { key, desc }) {
+function sortGoods(list, {key, desc}) {
   const sorted = [...list];
   const dir = desc ? -1 : 1;
   switch (key) {
     case 'new':
-      return sorted.sort((a, b) => dir * a.createdAt.localeCompare(b.createdAt) || b.id - a.id);
+      return sorted.sort(
+        (a, b) => dir * a.createdAt.localeCompare(b.createdAt) || b.id - a.id,
+      );
     case 'popular':
       return sorted.sort((a, b) => dir * (a.popularity - b.popularity));
     case 'cheap':
@@ -74,21 +78,37 @@ function sortGoods(list, { key, desc }) {
 }
 
 export default function CatalogPage() {
-  const { goods, loading, error, reload } = useGoods();
+  const {goods, loading, error, reload} = useGoods();
 
   const bounds = useMemo(() => {
-    if (!goods.length) return { min: 0, max: 0 };
+    if (!goods.length) {
+      return {min: 0, max: 0};
+    }
     const prices = goods.map((g) => g.price);
-    return { min: Math.min(...prices), max: Math.max(...prices) };
+    return {min: Math.min(...prices), max: Math.max(...prices)};
   }, [goods]);
-  const types = useMemo(() => ordered(goods.map((g) => g.type), TYPE_ORDER), [goods]);
-  const colors = useMemo(() => ordered(goods.map((g) => g.color), COLOR_ORDER), [goods]);
+  const types = useMemo(
+    () =>
+      ordered(
+        goods.map((g) => g.type),
+        TYPE_ORDER,
+      ),
+    [goods],
+  );
+  const colors = useMemo(
+    () =>
+      ordered(
+        goods.map((g) => g.color),
+        COLOR_ORDER,
+      ),
+    [goods],
+  );
 
-  const emptyFilters = { price: ['', ''], types: [], colors: [] };
+  const emptyFilters = {price: ['', ''], types: [], colors: []};
   // draft — то, что сейчас выбрано в форме; applied — применённое кнопкой «Показать»
   const [draft, setDraft] = useState(emptyFilters);
   const [applied, setApplied] = useState(emptyFilters);
-  const [sort, setSort] = useState({ key: 'new', desc: true });
+  const [sort, setSort] = useState({key: 'new', desc: true});
   const [page, setPage] = useState(1);
   const [opened, setOpened] = useState(null);
   const listTopRef = useRef(null);
@@ -104,23 +124,30 @@ export default function CatalogPage() {
         g.price >= lo &&
         g.price <= hi &&
         (applied.types.length === 0 || applied.types.includes(g.type)) &&
-        (applied.colors.length === 0 || applied.colors.includes(g.color))
+        (applied.colors.length === 0 || applied.colors.includes(g.color)),
     );
   }, [goods, applied]);
 
   const sorted = useMemo(() => sortGoods(filtered, sort), [filtered, sort]);
   const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const pageItems = sorted.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const pageItems = sorted.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
   useEffect(() => {
-    if (page > totalPages) setPage(totalPages);
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
   }, [page, totalPages]);
 
   const toggleIn = (field, value) => (checked) =>
     setDraft((d) => ({
       ...d,
-      [field]: checked ? [...d[field], value] : d[field].filter((v) => v !== value),
+      [field]: checked
+        ? [...d[field], value]
+        : d[field].filter((v) => v !== value),
     }));
 
   const applyFilters = (e) => {
@@ -136,19 +163,25 @@ export default function CatalogPage() {
   };
 
   const chooseSort = (s) => {
-    setSort((prev) => (prev.key === s.key ? (s.toggle ? { key: s.key, desc: !prev.desc } : prev) : { key: s.key, desc: true }));
+    setSort((prev) =>
+      prev.key === s.key
+        ? s.toggle
+          ? {key: s.key, desc: !prev.desc}
+          : prev
+        : {key: s.key, desc: true},
+    );
     setPage(1);
   };
 
   const changePage = (p) => {
     setPage(p);
-    listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    listTopRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'});
   };
 
   return (
     <main className="catalog">
       <div className="container">
-        <h1 className="page-title catalog__title" ref={listTopRef}>
+        <h1 className="page-title catalog-title" ref={listTopRef}>
           Каталог товаров
         </h1>
 
@@ -160,10 +193,14 @@ export default function CatalogPage() {
               <button
                 key={s.key}
                 type="button"
-                className={`chip${active ? ' chip--active' : ''}`}
+                className={`chip${active ? ' chip-active' : ''}`}
                 onClick={() => chooseSort(s)}
                 aria-pressed={active}
-                title={s.toggle && active ? 'Нажмите ещё раз, чтобы изменить направление' : undefined}
+                title={
+                  s.toggle && active
+                    ? 'Нажмите ещё раз, чтобы изменить направление'
+                    : undefined
+                }
               >
                 {s.label}
                 {arrow}
@@ -172,8 +209,8 @@ export default function CatalogPage() {
           })}
         </div>
 
-        <div className="catalog__layout">
-          <section className="catalog__list" aria-live="polite">
+        <div className="catalog-layout">
+          <section className="catalog-list" aria-live="polite">
             {loading && <p className="page-loader">Загружаем товары…</p>}
             {error && (
               <p className="page-error">
@@ -184,67 +221,92 @@ export default function CatalogPage() {
               </p>
             )}
             {!loading && !error && pageItems.length === 0 && (
-              <div className="catalog__empty">
-                <p className="catalog__empty-title">Товары по вашему запросу не найдены</p>
-                <p className="catalog__empty-text">Попробуйте изменить параметры фильтра или сбросить его.</p>
-                <button type="button" className="btn btn--blue" onClick={resetFilters}>
+              <div className="catalog-empty">
+                <p className="catalog-empty-title">
+                  Товары по вашему запросу не найдены
+                </p>
+                <p className="catalog-empty-text">
+                  Попробуйте изменить параметры фильтра или сбросить его.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-blue"
+                  onClick={resetFilters}
+                >
                   Сбросить фильтры
                 </button>
               </div>
             )}
             {pageItems.length > 0 && (
-              <div className="catalog__grid">
+              <div className="catalog-grid">
                 {pageItems.map((g) => (
                   <ProductCard key={g.id} good={g} onOpen={setOpened} />
                 ))}
               </div>
             )}
-            <div className="catalog__pagination">
-              <Pagination page={currentPage} total={sorted.length ? totalPages : 0} onChange={changePage} />
+            <div className="catalog-pagination">
+              <Pagination
+                page={currentPage}
+                total={sorted.length ? totalPages : 0}
+                onChange={changePage}
+              />
             </div>
           </section>
 
           <aside className="filters">
-            <form onSubmit={applyFilters} onReset={(e) => (e.preventDefault(), resetFilters())}>
-              <fieldset className="filters__group">
-                <legend className="filters__title filters__title--price">Цена, ₽</legend>
+            <form
+              onSubmit={applyFilters}
+              onReset={(e) => (e.preventDefault(), resetFilters())}
+            >
+              <fieldset className="filters-group">
+                <legend className="filters-title filters-title-price">
+                  Цена, ₽
+                </legend>
                 {bounds.max > 0 && (
                   <PriceRange
                     min={bounds.min}
                     max={bounds.max}
                     value={draft.price}
-                    onChange={(price) => setDraft((d) => ({ ...d, price }))}
+                    onChange={(price) => setDraft((d) => ({...d, price}))}
                   />
                 )}
               </fieldset>
 
-              <fieldset className="filters__group">
-                <legend className="filters__title">Тип товара</legend>
-                <div className="filters__options">
+              <fieldset className="filters-group">
+                <legend className="filters-title">Тип товара</legend>
+                <div className="filters-options">
                   {types.map((t) => (
-                    <Checkbox key={t} checked={draft.types.includes(t)} onChange={toggleIn('types', t)}>
+                    <Checkbox
+                      key={t}
+                      checked={draft.types.includes(t)}
+                      onChange={toggleIn('types', t)}
+                    >
                       {t}
                     </Checkbox>
                   ))}
                 </div>
               </fieldset>
 
-              <fieldset className="filters__group">
-                <legend className="filters__title">Цвет</legend>
-                <div className="filters__options">
+              <fieldset className="filters-group">
+                <legend className="filters-title">Цвет</legend>
+                <div className="filters-options">
                   {colors.map((c) => (
-                    <Checkbox key={c} checked={draft.colors.includes(c)} onChange={toggleIn('colors', c)}>
+                    <Checkbox
+                      key={c}
+                      checked={draft.colors.includes(c)}
+                      onChange={toggleIn('colors', c)}
+                    >
                       {c}
                     </Checkbox>
                   ))}
                 </div>
               </fieldset>
 
-              <div className="filters__actions">
-                <button type="submit" className="btn btn--blue filters__show">
+              <div className="filters-actions">
+                <button type="submit" className="btn btn-blue filters-show">
                   Показать
                 </button>
-                <button type="reset" className="btn-text btn-text--pink">
+                <button type="reset" className="btn-text btn-text-pink">
                   Сбросить
                 </button>
               </div>

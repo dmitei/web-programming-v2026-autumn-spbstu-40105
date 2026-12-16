@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import jsQR from 'jsqr';
-import { api } from '../api.js';
-import { TextField } from '../components/Controls.jsx';
-import { formatPrice, goodsCount } from '../utils/format.js';
-import { REQUIRED } from '../utils/validation.js';
+import {api} from '../api.js';
+import {TextField} from '../components/Controls.jsx';
+import {formatPrice, goodsCount} from '../utils/format.js';
+import {REQUIRED} from '../utils/validation.js';
 import './PickupPage.css';
 
 // Страница выдачи заказа для курьера или сотрудника пункта выдачи.
@@ -11,15 +11,23 @@ import './PickupPage.css';
 // (камерой или фото) либо номером заказа и 6-значным кодом выдачи.
 
 function validateOrderId(v) {
-  if (!v) return REQUIRED;
-  if (!/^\d{1,9}$/.test(v)) return 'Номер заказа — только цифры';
+  if (!v) {
+    return REQUIRED;
+  }
+  if (!/^\d{1,9}$/.test(v)) {
+    return 'Номер заказа — только цифры';
+  }
   return '';
 }
 
 function validateCode(v) {
   const d = v.replace(/\D/g, '');
-  if (!d) return REQUIRED;
-  if (d.length !== 6) return 'Код выдачи — 6 цифр';
+  if (!d) {
+    return REQUIRED;
+  }
+  if (d.length !== 6) {
+    return 'Код выдачи — 6 цифр';
+  }
   return '';
 }
 
@@ -36,15 +44,15 @@ function decodeImage(source, width, height, canvas) {
   const h = Math.round(height * k);
   canvas.width = w;
   canvas.height = h;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const ctx = canvas.getContext('2d', {willReadFrequently: true});
   ctx.drawImage(source, 0, 0, w, h);
   const data = ctx.getImageData(0, 0, w, h);
-  const found = jsQR(data.data, w, h, { inversionAttempts: 'dontInvert' });
+  const found = jsQR(data.data, w, h, {inversionAttempts: 'dontInvert'});
   return found?.data || null;
 }
 
 export default function PickupPage() {
-  const [values, setValues] = useState({ orderId: '', code: '' });
+  const [values, setValues] = useState({orderId: '', code: ''});
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null); // { ok: true, order } | { ok: false, message }
@@ -68,37 +76,36 @@ export default function PickupPage() {
   // Показываем результат проверки, даже если он ниже края экрана
   const resultRef = useRef(null);
   useEffect(() => {
-    if (result) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (result) {
+      resultRef.current?.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    }
   }, [result]);
 
-  const submit = useCallback(
-    async (body) => {
-      setBusy(true);
-      setResult(null);
-      try {
-        const order = await api.pickup(body);
-        setResult({ ok: true, order });
-        setCameraError('');
-        setValues({ orderId: '', code: '' });
-        setErrors({});
-      } catch (e) {
-        setResult({ ok: false, message: e.message });
-      } finally {
-        setBusy(false);
-      }
-    },
-    []
-  );
+  const submit = useCallback(async (body) => {
+    setBusy(true);
+    setResult(null);
+    try {
+      const order = await api.pickup(body);
+      setResult({ok: true, order});
+      setCameraError('');
+      setValues({orderId: '', code: ''});
+      setErrors({});
+    } catch (e) {
+      setResult({ok: false, message: e.message});
+    } finally {
+      setBusy(false);
+    }
+  }, []);
 
   const onQrText = useCallback(
     (text) => {
       if (!/^GADGETHUB:\d+:\d{6}$/.test(text.trim())) {
-        setResult({ ok: false, message: 'Это не QR-код заказа Gadget Hub.' });
+        setResult({ok: false, message: 'Это не QR-код заказа Gadget Hub.'});
         return;
       }
-      submit({ qr: text.trim() });
+      submit({qr: text.trim()});
     },
-    [submit]
+    [submit],
   );
 
   const startCamera = async () => {
@@ -106,21 +113,33 @@ export default function PickupPage() {
     setCameraError('');
     if (!navigator.mediaDevices?.getUserMedia) {
       setCamera('error');
-      setCameraError('Браузер не даёт доступ к камере. Загрузите фото QR-кода или введите код вручную.');
+      setCameraError(
+        'Браузер не даёт доступ к камере. Загрузите фото QR-кода или введите код вручную.',
+      );
       return;
     }
     setCamera('starting');
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {facingMode: 'environment'},
+        audio: false,
+      });
       streamRef.current = stream;
       const video = videoRef.current;
       video.srcObject = stream;
       await video.play();
       setCamera('on');
       const tick = () => {
-        if (!streamRef.current) return;
+        if (!streamRef.current) {
+          return;
+        }
         if (video.readyState === video.HAVE_ENOUGH_DATA) {
-          const text = decodeImage(video, video.videoWidth, video.videoHeight, canvasRef.current);
+          const text = decodeImage(
+            video,
+            video.videoWidth,
+            video.videoHeight,
+            canvasRef.current,
+          );
           if (text) {
             stopCamera();
             onQrText(text);
@@ -136,7 +155,7 @@ export default function PickupPage() {
       setCameraError(
         e?.name === 'NotAllowedError'
           ? 'Доступ к камере запрещён. Разрешите его в настройках браузера или загрузите фото QR-кода.'
-          : 'Не удалось включить камеру. Загрузите фото QR-кода или введите код вручную.'
+          : 'Не удалось включить камеру. Загрузите фото QR-кода или введите код вручную.',
       );
     }
   };
@@ -144,90 +163,148 @@ export default function PickupPage() {
   const onFile = (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     if (!file.type.startsWith('image/')) {
-      setResult({ ok: false, message: 'Выберите изображение с QR-кодом (PNG или JPG).' });
+      setResult({
+        ok: false,
+        message: 'Выберите изображение с QR-кодом (PNG или JPG).',
+      });
       return;
     }
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
-      const text = decodeImage(img, img.naturalWidth, img.naturalHeight, canvasRef.current);
+      const text = decodeImage(
+        img,
+        img.naturalWidth,
+        img.naturalHeight,
+        canvasRef.current,
+      );
       URL.revokeObjectURL(url);
-      if (text) onQrText(text);
-      else setResult({ ok: false, message: 'На изображении не найден QR-код. Попробуйте другое фото.' });
+      if (text) {
+        onQrText(text);
+      } else {
+        setResult({
+          ok: false,
+          message: 'На изображении не найден QR-код. Попробуйте другое фото.',
+        });
+      }
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      setResult({ ok: false, message: 'Не удалось открыть изображение.' });
+      setResult({ok: false, message: 'Не удалось открыть изображение.'});
     };
     img.src = url;
   };
 
   const setField = (field, value) => {
-    const next = { ...values, [field]: value };
+    const next = {...values, [field]: value};
     setValues(next);
     if (errors[field]) {
-      setErrors((er) => ({ ...er, [field]: field === 'orderId' ? validateOrderId(value) : validateCode(value) }));
+      setErrors((er) => ({
+        ...er,
+        [field]:
+          field === 'orderId' ? validateOrderId(value) : validateCode(value),
+      }));
     }
   };
 
   const onManualSubmit = (e) => {
     e.preventDefault();
-    const found = { orderId: validateOrderId(values.orderId), code: validateCode(values.code) };
+    const found = {
+      orderId: validateOrderId(values.orderId),
+      code: validateCode(values.code),
+    };
     setErrors(found);
-    if (found.orderId || found.code) return;
-    submit({ orderId: Number(values.orderId), code: values.code.replace(/\D/g, '') });
+    if (found.orderId || found.code) {
+      return;
+    }
+    submit({
+      orderId: Number(values.orderId),
+      code: values.code.replace(/\D/g, ''),
+    });
   };
 
   return (
     <main className="pickup-page">
       <div className="container">
         <h1 className="page-title">Выдача заказа</h1>
-        <p className="pickup-page__lead">
-          Страница для курьера и пункта выдачи. Отсканируйте QR-код из личного кабинета покупателя или введите номер
-          заказа и код выдачи: после проверки заказ получит статус «Получен».
+        <p className="pickup-page-lead">
+          Страница для курьера и пункта выдачи. Отсканируйте QR-код из личного
+          кабинета покупателя или введите номер заказа и код выдачи: после
+          проверки заказ получит статус «Получен».
         </p>
 
-        <div className="pickup-page__grid">
+        <div className="pickup-page-grid">
           <section className="account-panel scan" aria-labelledby="scan-title">
-            <h2 className="scan__title" id="scan-title">
+            <h2 className="scan-title" id="scan-title">
               Сканировать QR-код
             </h2>
-            <div className={`scan__viewport scan__viewport--${camera}`}>
-              <video ref={videoRef} className="scan__video" muted playsInline />
+            <div className={`scan-viewport scan-viewport-${camera}`}>
+              <video ref={videoRef} className="scan-video" muted playsInline />
               {camera !== 'on' && (
-                <div className="scan__placeholder">
-                  <span className="scan__frame" aria-hidden="true" />
-                  <p>{camera === 'starting' ? 'Включаем камеру…' : 'Наведите камеру на QR-код покупателя'}</p>
+                <div className="scan-placeholder">
+                  <span className="scan-frame" aria-hidden="true" />
+                  <p>
+                    {camera === 'starting'
+                      ? 'Включаем камеру…'
+                      : 'Наведите камеру на QR-код покупателя'}
+                  </p>
                 </div>
               )}
-              {camera === 'on' && <span className="scan__target" aria-hidden="true" />}
+              {camera === 'on' && (
+                <span className="scan-target" aria-hidden="true" />
+              )}
             </div>
-            {cameraError && <p className="scan__error">{cameraError}</p>}
-            <div className="scan__actions">
+            {cameraError && <p className="scan-error">{cameraError}</p>}
+            <div className="scan-actions">
               {camera === 'on' ? (
-                <button type="button" className="btn btn--pink" onClick={stopCamera}>
+                <button
+                  type="button"
+                  className="btn btn-pink"
+                  onClick={stopCamera}
+                >
                   Выключить камеру
                 </button>
               ) : (
-                <button type="button" className="btn btn--blue" onClick={startCamera} disabled={camera === 'starting' || busy}>
+                <button
+                  type="button"
+                  className="btn btn-blue"
+                  onClick={startCamera}
+                  disabled={camera === 'starting' || busy}
+                >
                   Включить камеру
                 </button>
               )}
-              <button type="button" className="btn-text" onClick={() => fileRef.current?.click()} disabled={busy}>
+              <button
+                type="button"
+                className="btn-text"
+                onClick={() => fileRef.current?.click()}
+                disabled={busy}
+              >
                 Загрузить фото QR-кода
               </button>
-              <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={onFile}
+              />
             </div>
             <canvas ref={canvasRef} hidden />
           </section>
 
-          <section className="account-panel manual" aria-labelledby="manual-title">
-            <h2 className="scan__title" id="manual-title">
+          <section
+            className="account-panel manual"
+            aria-labelledby="manual-title"
+          >
+            <h2 className="scan-title" id="manual-title">
               Ввести код вручную
             </h2>
-            <form className="manual__form" onSubmit={onManualSubmit} noValidate>
+            <form className="manual-form" onSubmit={onManualSubmit} noValidate>
               <TextField
                 label="Номер заказа"
                 required
@@ -235,8 +312,16 @@ export default function PickupPage() {
                 placeholder="Например, 567801"
                 maxLength={9}
                 value={values.orderId}
-                onChange={(e) => setField('orderId', e.target.value.replace(/\D/g, ''))}
-                onBlur={() => values.orderId && setErrors((er) => ({ ...er, orderId: validateOrderId(values.orderId) }))}
+                onChange={(e) =>
+                  setField('orderId', e.target.value.replace(/\D/g, ''))
+                }
+                onBlur={() =>
+                  values.orderId &&
+                  setErrors((er) => ({
+                    ...er,
+                    orderId: validateOrderId(values.orderId),
+                  }))
+                }
                 error={errors.orderId}
                 helper="Только цифры"
               />
@@ -248,12 +333,17 @@ export default function PickupPage() {
                 placeholder="000 000"
                 maxLength={7}
                 value={values.code}
-                onChange={(e) => setField('code', formatCodeInput(e.target.value))}
-                onBlur={() => values.code && setErrors((er) => ({ ...er, code: validateCode(values.code) }))}
+                onChange={(e) =>
+                  setField('code', formatCodeInput(e.target.value))
+                }
+                onBlur={() =>
+                  values.code &&
+                  setErrors((er) => ({...er, code: validateCode(values.code)}))
+                }
                 error={errors.code}
                 helper="6 цифр из личного кабинета покупателя"
               />
-              <button type="submit" className="btn btn--blue" disabled={busy}>
+              <button type="submit" className="btn btn-blue" disabled={busy}>
                 {busy ? 'Проверяем…' : 'Выдать заказ'}
               </button>
             </form>
@@ -263,19 +353,24 @@ export default function PickupPage() {
         {result && (
           <section
             ref={resultRef}
-            className={`account-panel pickup-result pickup-result--${result.ok ? 'ok' : 'error'}`}
+            className={`account-panel pickup-result pickup-result-${result.ok ? 'ok' : 'error'}`}
             role="status"
             aria-live="polite"
           >
             {result.ok ? (
               <>
-                <p className="pickup-result__title">✓ Заказ № {result.order.id} выдан</p>
-                <p className="pickup-result__meta">
-                  {goodsCount(result.order.totalCount)} на {formatPrice(result.order.totalPrice)} ·{' '}
-                  {result.order.delivery === 'delivery' ? 'доставка курьером' : 'самовывоз'} ·{' '}
-                  {new Date(result.order.receivedAt).toLocaleString('ru-RU')}
+                <p className="pickup-result-title">
+                  ✓ Заказ № {result.order.id} выдан
                 </p>
-                <ul className="pickup-result__items">
+                <p className="pickup-result-meta">
+                  {goodsCount(result.order.totalCount)} на{' '}
+                  {formatPrice(result.order.totalPrice)} ·{' '}
+                  {result.order.delivery === 'delivery'
+                    ? 'доставка курьером'
+                    : 'самовывоз'}{' '}
+                  · {new Date(result.order.receivedAt).toLocaleString('ru-RU')}
+                </p>
+                <ul className="pickup-result-items">
                   {result.order.items.map((it) => (
                     <li key={it.id}>
                       <span>{it.name}</span>
@@ -283,10 +378,12 @@ export default function PickupPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="pickup-result__hint">Сверьте товары с заказом и передайте их покупателю.</p>
+                <p className="pickup-result-hint">
+                  Сверьте товары с заказом и передайте их покупателю.
+                </p>
               </>
             ) : (
-              <p className="pickup-result__title">{result.message}</p>
+              <p className="pickup-result-title">{result.message}</p>
             )}
           </section>
         )}

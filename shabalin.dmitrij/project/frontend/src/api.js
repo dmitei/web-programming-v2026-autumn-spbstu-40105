@@ -10,17 +10,20 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, { method = 'GET', body } = {}) {
+async function request(path, {method = 'GET', body} = {}) {
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
       method,
       credentials: 'include',
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: body ? {'Content-Type': 'application/json'} : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError('Сервер недоступен. Проверьте, что бекенд запущен на порту 8080.', 0);
+    throw new ApiError(
+      'Сервер недоступен. Проверьте, что бекенд запущен на порту 8080.',
+      0,
+    );
   }
 
   let data = null;
@@ -41,14 +44,15 @@ async function request(path, { method = 'GET', body } = {}) {
 }
 
 const realApi = {
-  login: (login, password) => request('/login', { method: 'POST', body: { login, password } }),
-  logout: () => request('/logout', { method: 'POST' }),
+  login: (login, password) =>
+    request('/login', {method: 'POST', body: {login, password}}),
+  logout: () => request('/logout', {method: 'POST'}),
   me: () => request('/me'),
   goods: () => request('/goods'),
   orders: () => request('/orders'),
   order: (id) => request(`/orders/${id}`),
-  createOrder: (order) => request('/orders', { method: 'POST', body: order }),
-  pickup: (body) => request('/pickup', { method: 'POST', body }),
+  createOrder: (order) => request('/orders', {method: 'POST', body: order}),
+  pickup: (body) => request('/pickup', {method: 'POST', body}),
 };
 
 // Сборка с VITE_DEMO=1 работает без бекенда: запросы обслуживает mockApi.js в браузере
@@ -56,5 +60,10 @@ const DEMO = import.meta.env.VITE_DEMO === '1';
 const demo = DEMO ? import('./mockApi.js').then((m) => m.mockApi) : null;
 
 export const api = DEMO
-  ? Object.fromEntries(Object.keys(realApi).map((name) => [name, async (...args) => (await demo)[name](...args)]))
+  ? Object.fromEntries(
+      Object.keys(realApi).map((name) => [
+        name,
+        async (...args) => (await demo)[name](...args),
+      ]),
+    )
   : realApi;

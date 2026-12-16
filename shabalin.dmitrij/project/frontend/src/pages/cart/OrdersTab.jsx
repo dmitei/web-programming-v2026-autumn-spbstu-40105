@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { api } from '../../api.js';
-import { Link } from 'react-router-dom';
-import { StatusChip } from '../../components/OrderStatus.jsx';
-import { formatDate, formatPrice, goodsCount } from '../../utils/format.js';
+import {useEffect, useState} from 'react';
+import {api} from '../../api.js';
+import {Link} from 'react-router-dom';
+import {StatusChip} from '../../components/OrderStatus.jsx';
+import {formatDate, formatPrice, goodsCount} from '../../utils/format.js';
 
 export default function OrdersTab() {
   const [orders, setOrders] = useState(null);
@@ -19,17 +19,21 @@ export default function OrdersTab() {
     };
   }, []);
 
-  if (error) return <p className="page-error">{error}</p>;
-  if (!orders) return <p className="page-loader">Загружаем историю заказов…</p>;
+  if (error) {
+    return <p className="page-error">{error}</p>;
+  }
+  if (!orders) {
+    return <p className="page-loader">Загружаем историю заказов…</p>;
+  }
 
   return (
     <section className="panel orders" aria-label="История заказов">
       {orders.length === 0 ? (
-        <p className="orders__empty">Вы ещё ничего не заказывали</p>
+        <p className="orders-empty">Вы ещё ничего не заказывали</p>
       ) : (
         <ul>
           {orders.map((o) => (
-            <li key={o.id} className="orders__row">
+            <li key={o.id} className="orders-row">
               <span>
                 № {o.id} от {formatDate(o.createdAt)}
               </span>
@@ -43,9 +47,9 @@ export default function OrdersTab() {
         </ul>
       )}
       {orders.length > 0 && (
-        <p className="orders__more">
+        <p className="orders-more">
           Подробности и отслеживание заказов — в{' '}
-          <Link to="/account" className="orders__link">
+          <Link to="/account" className="orders-link">
             личном кабинете
           </Link>
         </p>

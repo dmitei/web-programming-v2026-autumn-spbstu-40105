@@ -2,7 +2,7 @@
   padding-bottom: 110px;
 }
 
-.home__banner {
+.home-banner {
   display: block;
   height: 560px;
   border-radius: 40px;
@@ -11,17 +11,17 @@
   transition: box-shadow 0.2s;
 }
 
-.home__banner img {
+.home-banner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.home__banner:hover {
-  box-shadow: 0 12px 32px rgba(17, 94, 251, 0.25);
+.home-banner:hover {
+  box-shadow: 0 12px 32px rgb(17 94 251 / 0.25);
 }
 
-.home__banner:focus-visible {
+.home-banner:focus-visible {
   box-shadow: 0 0 0 3px var(--blue-light);
 }
 
@@ -32,27 +32,27 @@
   margin-top: 80px;
 }
 
-.showcase--new {
+.showcase-new {
   margin-top: 80px;
 }
 
-.showcase__intro {
+.showcase-intro {
   width: 260px;
   padding-top: 54px;
 }
 
-.showcase__icon {
+.showcase-icon {
   height: auto;
 }
 
-.showcase__title {
+.showcase-title {
   margin-top: 16px;
   font-size: 32px;
   font-weight: 500;
   line-height: 1.5;
 }
 
-.showcase__text {
+.showcase-text {
   margin-top: 16px;
   font-size: 16px;
   color: var(--text-normal);
@@ -73,13 +73,13 @@
   margin-top: 104px;
 }
 
-.advantages__list {
+.advantages-list {
   display: flex;
   gap: 32px;
   margin-top: 46px;
 }
 
-.advantages__item {
+.advantages-item {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -90,13 +90,13 @@
   background: var(--bg-gray);
 }
 
-.advantages__icon {
+.advantages-icon {
   width: auto;
   height: 72px;
   align-self: flex-start;
 }
 
-.advantages__text {
+.advantages-text {
   max-width: 300px;
   font-size: 24px;
   font-weight: 500;
@@ -108,20 +108,20 @@
   margin-top: 100px;
 }
 
-.contacts__list {
+.contacts-list {
   display: flex;
   gap: 32px;
   margin-top: 50px;
 }
 
-.contacts__item {
+.contacts-item {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 392px;
 }
 
-.contacts__icon {
+.contacts-icon {
   flex: none;
   display: flex;
   align-items: center;
@@ -130,23 +130,23 @@
   height: 40px;
 }
 
-.contacts__icon img {
+.contacts-icon img {
   max-width: 40px;
   max-height: 40px;
 }
 
-.contacts__text {
+.contacts-text {
   max-width: 340px;
   font-size: 24px;
   font-weight: 500;
   line-height: 1.3;
 }
 
-.contacts__link {
+.contacts-link {
   border-radius: 4px;
   transition: color 0.15s;
 }
 
-.contacts__link:hover {
+.contacts-link:hover {
   color: var(--blue);
 }

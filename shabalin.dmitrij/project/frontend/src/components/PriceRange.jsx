@@ -1,9 +1,9 @@
-import { useRef } from 'react';
+import {useRef} from 'react';
 import './PriceRange.css';
 
 // Продвинутый фильтр цены: два поля «от/до» + ползунок с двумя бегунками.
 // value — [from, to] в виде строк (поле может быть временно пустым при вводе).
-export default function PriceRange({ min, max, value, onChange }) {
+export default function PriceRange({min, max, value, onChange}) {
   const [fromStr, toStr] = value;
   const trackRef = useRef(null);
 
@@ -25,19 +25,22 @@ export default function PriceRange({ min, max, value, onChange }) {
   const onBlur = () => {
     const a = fromStr === '' ? '' : String(clamp(Number(fromStr), min, max));
     const b = toStr === '' ? '' : String(clamp(Number(toStr), min, max));
-    if (a !== '' && b !== '' && Number(a) > Number(b)) onChange([b, a]);
-    else onChange([a, b]);
+    if (a !== '' && b !== '' && Number(a) > Number(b)) {
+      onChange([b, a]);
+    } else {
+      onChange([a, b]);
+    }
   };
 
   const step = span > 20000 ? 100 : 10;
 
   return (
     <div className="price-range">
-      <div className="price-range__inputs">
-        <label className="field price-range__field">
-          <span className="field__label">От</span>
+      <div className="price-range-inputs">
+        <label className="field price-range-field">
+          <span className="field-label">От</span>
           <input
-            className="field__input"
+            className="field-input"
             inputMode="numeric"
             placeholder={String(min)}
             value={fromStr}
@@ -46,10 +49,10 @@ export default function PriceRange({ min, max, value, onChange }) {
             aria-label="Цена от"
           />
         </label>
-        <label className="field price-range__field">
-          <span className="field__label">До</span>
+        <label className="field price-range-field">
+          <span className="field-label">До</span>
           <input
-            className="field__input"
+            className="field-input"
             inputMode="numeric"
             placeholder={String(max)}
             value={toStr}
@@ -60,19 +63,27 @@ export default function PriceRange({ min, max, value, onChange }) {
         </label>
       </div>
 
-      <div className="price-range__slider" ref={trackRef}>
-        <div className="price-range__track" />
-        <div className="price-range__fill" style={{ left: `${pct(lo)}%`, width: `${pct(hi) - pct(lo)}%` }} />
+      <div className="price-range-slider" ref={trackRef}>
+        <div className="price-range-track" />
+        <div
+          className="price-range-fill"
+          style={{left: `${pct(lo)}%`, width: `${pct(hi) - pct(lo)}%`}}
+        />
         <input
           type="range"
           min={min}
           max={max}
           step={step}
           value={lo}
-          onChange={(e) => onChange([String(Math.min(Number(e.target.value), hi)), toStr === '' && hi === max ? '' : String(hi)])}
+          onChange={(e) =>
+            onChange([
+              String(Math.min(Number(e.target.value), hi)),
+              toStr === '' && hi === max ? '' : String(hi),
+            ])
+          }
           aria-label="Минимальная цена"
-          className="price-range__thumb"
-          style={{ zIndex: lo > max - span * 0.05 ? 3 : 2 }}
+          className="price-range-thumb"
+          style={{zIndex: lo > max - span * 0.05 ? 3 : 2}}
         />
         <input
           type="range"
@@ -80,9 +91,14 @@ export default function PriceRange({ min, max, value, onChange }) {
           max={max}
           step={step}
           value={hi}
-          onChange={(e) => onChange([fromStr === '' && lo === min ? '' : String(lo), String(Math.max(Number(e.target.value), lo))])}
+          onChange={(e) =>
+            onChange([
+              fromStr === '' && lo === min ? '' : String(lo),
+              String(Math.max(Number(e.target.value), lo)),
+            ])
+          }
           aria-label="Максимальная цена"
-          className="price-range__thumb"
+          className="price-range-thumb"
         />
       </div>
     </div>
@@ -90,6 +106,8 @@ export default function PriceRange({ min, max, value, onChange }) {
 }
 
 function clamp(v, a, b) {
-  if (Number.isNaN(v)) return a;
+  if (Number.isNaN(v)) {
+    return a;
+  }
   return Math.min(Math.max(v, a), b);
 }

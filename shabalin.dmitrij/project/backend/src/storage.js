@@ -1,10 +1,11 @@
 // Асинхронное чтение/запись JSON-файлов с данными.
 // Записи в один файл выстраиваются в очередь, чтобы параллельные запросы
 // не перетирали изменения друг друга.
-const fs = require('fs/promises');
-const path = require('path');
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const DATA_DIR = path.join(__dirname, '..', 'data');
+const DATA_DIR = fileURLToPath(new URL('../data/', import.meta.url));
 const queues = new Map();
 
 function filePath(name) {
@@ -19,7 +20,7 @@ async function readJson(name) {
 async function writeJson(name, data) {
   const target = filePath(name);
   const tmp = `${target}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(data, null, 2) + '\n', 'utf-8');
+  await fs.writeFile(tmp, `${JSON.stringify(data, null, 2)}\n`, 'utf-8');
   await fs.rename(tmp, target);
 }
 
@@ -39,4 +40,4 @@ function updateJson(name, updater) {
   return next;
 }
 
-module.exports = {readJson, writeJson, updateJson};
+export {readJson, writeJson, updateJson};

@@ -1,5 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { useAuth } from './AuthContext.jsx';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import {useAuth} from './AuthContext.jsx';
 
 // Корзина хранится в localStorage браузера, отдельно для каждого пользователя:
 // ключ gadget-hub:cart:<login>, значение — { [goodId]: quantity }
@@ -11,13 +18,17 @@ function storageKey(user) {
 }
 
 function readCart(key) {
-  if (!key) return {};
+  if (!key) {
+    return {};
+  }
   try {
     const parsed = JSON.parse(localStorage.getItem(key) || '{}');
     const clean = {};
     for (const [id, qty] of Object.entries(parsed)) {
       const n = Number(qty);
-      if (Number.isInteger(n) && n > 0) clean[id] = Math.min(n, MAX_QTY);
+      if (Number.isInteger(n) && n > 0) {
+        clean[id] = Math.min(n, MAX_QTY);
+      }
     }
     return clean;
   } catch {
@@ -25,8 +36,8 @@ function readCart(key) {
   }
 }
 
-export function CartProvider({ children }) {
-  const { user } = useAuth();
+export function CartProvider({children}) {
+  const {user} = useAuth();
   const key = storageKey(user);
   const [items, setItems] = useState(() => readCart(key));
 
@@ -38,7 +49,9 @@ export function CartProvider({ children }) {
   // Синхронизация между вкладками браузера
   useEffect(() => {
     const onStorage = (e) => {
-      if (e.key === key) setItems(readCart(key));
+      if (e.key === key) {
+        setItems(readCart(key));
+      }
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -50,8 +63,11 @@ export function CartProvider({ children }) {
         const next = updater(prev);
         if (key) {
           try {
-            if (Object.keys(next).length) localStorage.setItem(key, JSON.stringify(next));
-            else localStorage.removeItem(key);
+            if (Object.keys(next).length) {
+              localStorage.setItem(key, JSON.stringify(next));
+            } else {
+              localStorage.removeItem(key);
+            }
           } catch {
             /* localStorage может быть недоступен — корзина останется в памяти */
           }
@@ -59,39 +75,51 @@ export function CartProvider({ children }) {
         return next;
       });
     },
-    [key]
+    [key],
   );
 
   const setQty = useCallback(
     (id, qty) =>
       save((prev) => {
-        const next = { ...prev };
-        if (qty <= 0) delete next[id];
-        else next[id] = Math.min(qty, MAX_QTY);
+        const next = {...prev};
+        if (qty <= 0) {
+          delete next[id];
+        } else {
+          next[id] = Math.min(qty, MAX_QTY);
+        }
         return next;
       }),
-    [save]
+    [save],
   );
 
-  const add = useCallback((id) => save((prev) => ({ ...prev, [id]: Math.min((prev[id] || 0) + 1, MAX_QTY) })), [save]);
+  const add = useCallback(
+    (id) =>
+      save((prev) => ({...prev, [id]: Math.min((prev[id] || 0) + 1, MAX_QTY)})),
+    [save],
+  );
   const decrement = useCallback(
     (id) =>
       save((prev) => {
-        const next = { ...prev };
-        if ((next[id] || 0) <= 1) delete next[id];
-        else next[id] -= 1;
+        const next = {...prev};
+        if ((next[id] || 0) <= 1) {
+          delete next[id];
+        } else {
+          next[id] -= 1;
+        }
         return next;
       }),
-    [save]
+    [save],
   );
   const remove = useCallback(
     (ids) =>
       save((prev) => {
-        const next = { ...prev };
-        for (const id of ids) delete next[id];
+        const next = {...prev};
+        for (const id of ids) {
+          delete next[id];
+        }
         return next;
       }),
-    [save]
+    [save],
   );
   const clear = useCallback(() => save(() => ({})), [save]);
 

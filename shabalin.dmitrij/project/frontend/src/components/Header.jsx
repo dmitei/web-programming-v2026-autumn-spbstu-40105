@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useCart } from '../context/CartContext.jsx';
-import { CartIcon, CatalogIcon, LogoutIcon, ProfileIcon } from './Icons.jsx';
+import {useEffect, useState} from 'react';
+import {Link, NavLink, useNavigate} from 'react-router-dom';
+import {useAuth} from '../context/AuthContext.jsx';
+import {useCart} from '../context/CartContext.jsx';
+import {CartIcon, CatalogIcon, LogoutIcon, ProfileIcon} from './Icons.jsx';
 import './Header.css';
 
-const navClass = ({ isActive }) => `menu-btn${isActive ? ' menu-btn--active' : ''}`;
+const navClass = ({isActive}) =>
+  `menu-btn${isActive ? ' menu-btn-active' : ''}`;
 
 export default function Header() {
-  const { user, logout } = useAuth();
-  const { totalCount } = useCart();
+  const {user, logout} = useAuth();
+  const {totalCount} = useCart();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
 
@@ -17,7 +18,7 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, {passive: true});
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -28,13 +29,13 @@ export default function Header() {
   };
 
   return (
-    <header className={`header${scrolled ? " header--scrolled" : ""}`}>
-      <div className="container header__inner">
+    <header className={`header${scrolled ? ' header-scrolled' : ''}`}>
+      <div className="container header-inner">
         <Link to="/" className="logo" aria-label="Gadget Hub — на главную">
-          <span className="logo__accent">Gadget</span> Hub
+          <span className="logo-accent">Gadget</span> Hub
         </Link>
 
-        <nav className="header__nav">
+        <nav className="header-nav">
           <NavLink to="/catalog" className={navClass}>
             <CatalogIcon />
             Каталог
@@ -45,7 +46,11 @@ export default function Header() {
               <NavLink to="/cart" className={navClass}>
                 <CartIcon />
                 Корзина
-                {totalCount > 0 && <span className="menu-btn__badge">{totalCount > 99 ? '99+' : totalCount}</span>}
+                {totalCount > 0 && (
+                  <span className="menu-btn-badge">
+                    {totalCount > 99 ? '99+' : totalCount}
+                  </span>
+                )}
               </NavLink>
               <NavLink to="/account" className={navClass}>
                 <ProfileIcon />

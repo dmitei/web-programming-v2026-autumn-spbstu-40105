@@ -7,7 +7,7 @@
   padding: 106px 138px 92px;
 }
 
-.product-modal__media {
+.product-modal-media {
   flex: none;
   width: 392px;
   height: 440px;
@@ -16,7 +16,7 @@
   overflow: hidden;
 }
 
-.product-modal__media img {
+.product-modal-media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -24,36 +24,36 @@
   mix-blend-mode: multiply;
 }
 
-.product-modal__info {
+.product-modal-info {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.product-modal__info .labels--inline {
+.product-modal-info .labels-inline {
   margin-bottom: 12px;
 }
 
-.product-modal__title {
+.product-modal-title {
   font-size: 32px;
   font-weight: 500;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-.product-modal__rating {
+.product-modal-rating {
   margin-top: 20px;
 }
 
-.product-modal__desc {
+.product-modal-desc {
   margin-top: 24px;
   font-size: 14px;
   line-height: 1.7;
   color: var(--text-dark);
 }
 
-.product-modal__subtitle {
+.product-modal-subtitle {
   margin-top: 32px;
   font-size: 20px;
   font-weight: 500;
@@ -64,24 +64,24 @@
   margin: 16px 0 0;
 }
 
-.specs__row {
+.specs-row {
   display: flex;
   align-items: flex-end;
   font-size: 14px;
   line-height: 1.7;
 }
 
-.specs__row + .specs__row {
+.specs-row + .specs-row {
   margin-top: 12px;
 }
 
-.specs__name {
+.specs-name {
   flex: none;
   max-width: 45%;
 }
 
 /* Линия-заполнитель между названием и значением */
-.specs__row::after {
+.specs-row::after {
   content: '';
   order: 1;
   flex: 1 1 24px;
@@ -90,7 +90,7 @@
   border-bottom: 1px solid var(--text-normal);
 }
 
-.specs__value {
+.specs-value {
   order: 2;
   margin: 0;
   max-width: 55%;
@@ -98,25 +98,25 @@
   overflow-wrap: anywhere;
 }
 
-.product-modal__buy {
+.product-modal-buy {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   margin-top: 48px;
 }
 
-.product-modal__in-cart {
+.product-modal-in-cart {
   margin-bottom: 4px;
   font-size: 14px;
   color: var(--pink);
 }
 
-.product-modal__price {
+.product-modal-price {
   font-size: 32px;
   font-weight: 500;
   line-height: 1.3;
 }
 
-.product-modal__cart {
+.product-modal-cart {
   margin-top: 24px;
 }

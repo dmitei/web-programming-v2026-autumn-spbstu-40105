@@ -1,14 +1,16 @@
-const express = require('express');
-const session = require('express-session');
-const cors = require('cors');
-const crypto = require('crypto');
-const {readJson, updateJson} = require('./storage');
-const {
+import {Buffer} from 'node:buffer';
+import crypto from 'node:crypto';
+import process from 'node:process';
+import express from 'express';
+import session from 'express-session';
+import cors from 'cors';
+import {readJson, updateJson} from './storage.js';
+import {
   getOrderStatus,
   generatePickupCode,
   qrPayload,
   parsePickupInput,
-} = require('./orderStatus');
+} from './orderStatus.js';
 
 const PORT = process.env.PORT || 8080;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:3000';
@@ -31,8 +33,8 @@ app.use(
 app.use((req, res, next) => {
   const started = Date.now();
   res.on('finish', () => {
-    console.log(
-      `${req.method} ${req.originalUrl} → ${res.statusCode} (${Date.now() - started} мс)`,
+    process.stdout.write(
+      `${req.method} ${req.originalUrl} → ${res.statusCode} (${Date.now() - started} мс)\n`,
     );
   });
   next();
@@ -86,8 +88,9 @@ app.post(
       });
     }
     req.session.regenerate((err) => {
-      if (err)
+      if (err) {
         return res.status(500).json({error: 'Не удалось создать сессию'});
+      }
       req.session.userId = user.id;
       res.json({user: publicUser(user)});
     });
@@ -106,7 +109,9 @@ app.post('/logout', (req, res) => {
 app.get(
   '/me',
   asyncRoute(async (req, res) => {
-    if (!req.session.userId) return res.json({user: null});
+    if (!req.session.userId) {
+      return res.json({user: null});
+    }
     const users = await readJson('users');
     const user = users.find((u) => u.id === req.session.userId);
     res.json({user: user ? publicUser(user) : null});
@@ -176,22 +181,38 @@ function validateOrder(body) {
   const email = typeof body.email === 'string' ? body.email.trim() : '';
   const address = typeof body.address === 'string' ? body.address.trim() : '';
   const digits = phone.replace(/\D/g, '');
-  if (!phone) errors.phone = 'Заполните обязательное поле';
-  else if (!PHONE_RE.test(phone) || !/^[78][3-9]\d{9}$/.test(digits))
+  if (!phone) {
+    errors.phone = 'Заполните обязательное поле';
+  } else if (!PHONE_RE.test(phone) || !/^[78][3-9]\d{9}$/.test(digits)) {
     errors.phone = 'Введите номер полностью: +7 (900) 123-45-67';
-  if (email && (email.length > 100 || !EMAIL_RE.test(email)))
-    errors.email = 'Введите e-mail в формате name@example.ru';
-  if (!['pickup', 'delivery'].includes(body.delivery))
-    errors.delivery = 'Выберите способ получения';
-  if (body.delivery === 'delivery') {
-    if (!address) errors.address = 'Заполните обязательное поле';
-    else if (address.length < 10 || address.length > 200 || !/\d/.test(address))
-      errors.address = 'Укажите город, улицу и дом';
   }
-  if (body.payment != null && !['card', 'cash'].includes(body.payment))
+  if (email && (email.length > 100 || !EMAIL_RE.test(email))) {
+    errors.email = 'Введите e-mail в формате name@example.ru';
+  }
+  if (!['pickup', 'delivery'].includes(body.delivery)) {
+    errors.delivery = 'Выберите способ получения';
+  }
+  if (body.delivery === 'delivery') {
+    if (!address) {
+      errors.address = 'Заполните обязательное поле';
+    } else if (
+      address.length < 10 ||
+      address.length > 200 ||
+      !/\d/.test(address)
+    ) {
+      errors.address = 'Укажите город, улицу и дом';
+    }
+  }
+  if (
+    body.payment !== null &&
+    body.payment !== undefined &&
+    !['card', 'cash'].includes(body.payment)
+  ) {
     errors.payment = 'Неизвестный способ оплаты';
-  if (!Array.isArray(body.items) || body.items.length === 0)
+  }
+  if (!Array.isArray(body.items) || body.items.length === 0) {
     errors.items = 'Корзина пуста';
+  }
   return {errors, phone, email, address};
 }
 
@@ -204,7 +225,9 @@ app.get(
     const order = orders.find(
       (o) => o.id === Number(req.params.id) && o.userId === req.session.userId,
     );
-    if (!order) return res.status(404).json({error: 'Заказ не найден'});
+    if (!order) {
+      return res.status(404).json({error: 'Заказ не найден'});
+    }
     res.json(ownerOrder(order));
   }),
 );
@@ -216,10 +239,11 @@ app.post(
   asyncRoute(async (req, res) => {
     const body = req.body || {};
     const {errors, phone, email, address} = validateOrder(body);
-    if (Object.keys(errors).length)
+    if (Object.keys(errors).length) {
       return res
         .status(400)
         .json({error: 'Проверьте данные заказа', fields: errors});
+    }
 
     // Цены и названия берём с сервера, а не из запроса
     const goods = await readJson('goods');
@@ -295,11 +319,16 @@ app.post(
 
     const result = await updateJson('orders', (orders) => {
       const order = orders.find((o) => o.id === parsed.orderId);
-      if (!order || !order.pickupCode || order.pickupCode !== parsed.code)
+      if (!order || !order.pickupCode || order.pickupCode !== parsed.code) {
         return {error: 'wrong'};
+      }
       const {status} = getOrderStatus(order);
-      if (status === 'received') return {error: 'already', order: {...order}};
-      if (status !== 'shipping') return {error: 'not_ready', order: {...order}};
+      if (status === 'received') {
+        return {error: 'already', order: {...order}};
+      }
+      if (status !== 'shipping') {
+        return {error: 'not_ready', order: {...order}};
+      }
       order.receivedAt = new Date().toISOString();
       delete order.status;
       return {order: {...order}};
@@ -341,8 +370,10 @@ app.post(
 
 app.use((req, res) => res.status(404).json({error: 'Не найдено'}));
 
-// eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
   console.error(err);
   res.status(500).json({error: 'Внутренняя ошибка сервера'});
 });
@@ -369,7 +400,9 @@ async function migrateOrders() {
       }
     }
   });
-  if (changed) console.log(`Обновлены данные старых заказов (${changed})`);
+  if (changed) {
+    process.stdout.write(`Обновлены данные старых заказов (${changed})\n`);
+  }
 }
 
 migrateOrders().catch((e) =>
@@ -377,5 +410,5 @@ migrateOrders().catch((e) =>
 );
 
 app.listen(PORT, () => {
-  console.log(`Gadget Hub API запущен на http://localhost:${PORT}`);
+  process.stdout.write(`Gadget Hub API запущен на http://localhost:${PORT}\n`);
 });

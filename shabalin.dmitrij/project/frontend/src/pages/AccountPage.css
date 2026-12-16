@@ -18,14 +18,14 @@
   margin-top: 32px;
 }
 
-.profile__user {
+.profile-user {
   display: flex;
   align-items: center;
   gap: 20px;
   min-width: 0;
 }
 
-.profile__avatar {
+.profile-avatar {
   flex: none;
   display: flex;
   align-items: center;
@@ -39,30 +39,30 @@
   font-weight: 500;
 }
 
-.profile__name {
+.profile-name {
   font-size: 24px;
   font-weight: 500;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-.profile__login {
+.profile-login {
   margin-top: 4px;
   color: var(--text-normal);
 }
 
-.profile__stats {
+.profile-stats {
   display: flex;
   gap: 40px;
   margin: 0;
 }
 
-.profile__stat dt {
+.profile-stat dt {
   font-size: 14px;
   color: var(--text-light);
 }
 
-.profile__stat dd {
+.profile-stat dd {
   margin: 4px 0 0;
   font-size: 24px;
   font-weight: 500;
@@ -70,84 +70,84 @@
   white-space: nowrap;
 }
 
-.profile__stat-accent {
+.profile-stat-accent {
   color: var(--pink);
 }
 
-.profile__actions {
+.profile-actions {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 /* Заказы */
-.account__orders-head {
+.account-orders-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 64px;
 }
 
-.account__orders-head .sort {
+.account-orders-head .sort {
   margin-top: 0;
 }
 
-.account__subtitle {
+.account-subtitle {
   font-size: 32px;
   font-weight: 500;
   line-height: 1.3;
 }
 
-.account__list {
+.account-list {
   display: flex;
   flex-direction: column;
   gap: 24px;
   margin-top: 24px;
 }
 
-.account__empty {
+.account-empty {
   margin-top: 24px;
   text-align: center;
 }
 
-.account__empty-title {
+.account-empty-title {
   font-size: 24px;
   font-weight: 500;
 }
 
-.account__empty-text {
+.account-empty-text {
   margin: 8px 0 24px;
   color: var(--text-normal);
 }
 
-.account__empty .account__empty-text:only-child {
+.account-empty .account-empty-text:only-child {
   margin: 0;
 }
 
-.order-card__head {
+.order-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
 }
 
-.order-card__title {
+.order-card-title {
   font-size: 24px;
   font-weight: 500;
   line-height: 1.3;
 }
 
-.order-card__meta {
+.order-card-meta {
   margin-top: 6px;
   color: var(--text-normal);
 }
 
-.order-card__tracker {
+.order-card-tracker {
   margin: 32px auto 0;
   max-width: 920px;
 }
 
-.order-card__foot {
+.order-card-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -156,12 +156,12 @@
   border-top: 1px solid var(--field);
 }
 
-.order-card__thumbs {
+.order-card-thumbs {
   display: flex;
   gap: 12px;
 }
 
-.order-card__thumb {
+.order-card-thumb {
   position: relative;
   width: 64px;
   height: 64px;
@@ -170,7 +170,7 @@
   overflow: hidden;
 }
 
-.order-card__thumb img {
+.order-card-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -178,7 +178,7 @@
   mix-blend-mode: multiply;
 }
 
-.order-card__thumb-qty {
+.order-card-thumb-qty {
   position: absolute;
   right: 4px;
   bottom: 4px;
@@ -190,7 +190,7 @@
   line-height: 18px;
 }
 
-.order-card__thumb--more {
+.order-card-thumb-more {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,7 +198,7 @@
   color: var(--blue);
 }
 
-.order-card__toggle {
+.order-card-toggle {
   color: var(--blue);
 }
 
@@ -210,13 +210,13 @@
   margin-top: 24px;
 }
 
-.order-details__items {
+.order-details-items {
   width: 100%;
   border-collapse: collapse;
   font-size: 16px;
 }
 
-.order-details__items th {
+.order-details-items th {
   padding: 0 12px 12px 0;
   font-size: 14px;
   font-weight: 400;
@@ -225,25 +225,25 @@
   white-space: nowrap;
 }
 
-.order-details__items td {
+.order-details-items td {
   padding: 12px 12px 12px 0;
   border-top: 1px solid var(--field);
   vertical-align: top;
   white-space: nowrap;
 }
 
-.order-details__items .order-details__name {
+.order-details-items .order-details-name {
   width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
-.order-details__items tfoot td {
+.order-details-items tfoot td {
   font-weight: 500;
   font-size: 20px;
 }
 
-.order-details__info {
+.order-details-info {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -253,12 +253,12 @@
   background: var(--bg-soft);
 }
 
-.order-details__info dt {
+.order-details-info dt {
   font-size: 14px;
   color: var(--text-light);
 }
 
-.order-details__info dd {
+.order-details-info dd {
   margin: 2px 0 0;
   overflow-wrap: anywhere;
 }

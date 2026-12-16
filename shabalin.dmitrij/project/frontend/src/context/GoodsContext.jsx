@@ -1,10 +1,16 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { api } from '../api.js';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
+import {api} from '../api.js';
 
 // Список товаров загружается с бекенда один раз и используется на всех страницах
 const GoodsContext = createContext(null);
 
-export function GoodsProvider({ children }) {
+export function GoodsProvider({children}) {
   const [goods, setGoods] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -21,7 +27,11 @@ export function GoodsProvider({ children }) {
 
   useEffect(load, [load]);
 
-  return <GoodsContext.Provider value={{ goods, loading, error, reload: load }}>{children}</GoodsContext.Provider>;
+  return (
+    <GoodsContext.Provider value={{goods, loading, error, reload: load}}>
+      {children}
+    </GoodsContext.Provider>
+  );
 }
 
 export function useGoods() {

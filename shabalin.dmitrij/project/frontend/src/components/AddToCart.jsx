@@ -1,12 +1,12 @@
-import { useNavigate } from 'react-router-dom';
-import { useCart } from '../context/CartContext.jsx';
-import { QtyControl } from './Controls.jsx';
-import { CartIcon } from './Icons.jsx';
+import {useNavigate} from 'react-router-dom';
+import {useCart} from '../context/CartContext.jsx';
+import {QtyControl} from './Controls.jsx';
+import {CartIcon} from './Icons.jsx';
 import './AddToCart.css';
 
 // Кнопка «В корзину». Если товар уже добавлен — розовая кнопка «N шт.» и счётчик +/-.
 // При уменьшении количества до нуля снова появляется кнопка добавления.
-export default function AddToCart({ goodId, className = '' }) {
+export default function AddToCart({goodId, className = ''}) {
   const cart = useCart();
   const navigate = useNavigate();
   const qty = cart.qtyOf(goodId);
@@ -16,7 +16,7 @@ export default function AddToCart({ goodId, className = '' }) {
       <div className={`add-to-cart ${className}`}>
         <button
           type="button"
-          className="btn btn--blue add-to-cart__btn"
+          className="btn btn-blue add-to-cart-btn"
           onClick={(e) => {
             e.stopPropagation();
             cart.add(goodId);
@@ -29,10 +29,13 @@ export default function AddToCart({ goodId, className = '' }) {
   }
 
   return (
-    <div className={`add-to-cart ${className}`} onClick={(e) => e.stopPropagation()}>
+    <div
+      className={`add-to-cart ${className}`}
+      onClick={(e) => e.stopPropagation()}
+    >
       <button
         type="button"
-        className="btn btn--pink add-to-cart__btn"
+        className="btn btn-pink add-to-cart-btn"
         title="Перейти в корзину"
         onClick={() => navigate('/cart')}
       >

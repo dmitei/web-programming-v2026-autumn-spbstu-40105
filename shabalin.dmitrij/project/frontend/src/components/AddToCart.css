@@ -4,15 +4,15 @@
   gap: 12px;
 }
 
-.add-to-cart .btn--blue {
+.add-to-cart .btn-blue {
   min-width: 174px;
 }
 
-.add-to-cart .btn--pink {
+.add-to-cart .btn-pink {
   width: 130px;
   padding: 0 12px;
 }
 
-.add-to-cart .qty__value {
+.add-to-cart .qty-value {
   min-width: 52px;
 }

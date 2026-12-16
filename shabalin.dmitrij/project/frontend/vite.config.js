@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Фронтенд запускается на localhost:3000, бекенд — на localhost:8080.
@@ -18,5 +18,5 @@ export default defineConfig({
       },
     },
   },
-  preview: { port: 3000 },
+  preview: {port: 3000},
 });

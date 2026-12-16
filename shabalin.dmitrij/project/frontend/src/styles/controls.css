@@ -13,7 +13,10 @@
   line-height: 1;
   color: var(--white);
   white-space: nowrap;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
   outline: none;
 }
 
@@ -21,36 +24,44 @@
   flex: none;
 }
 
-.btn--blue {
+.btn-blue {
   background: var(--blue);
 }
-.btn--blue:hover {
+
+.btn-blue:hover {
   background: var(--blue-dark);
 }
-.btn--blue:active {
+
+.btn-blue:active {
   background: #082563;
 }
-.btn--blue:focus-visible {
+
+.btn-blue:focus-visible {
   border-color: var(--blue-light);
 }
-.btn--blue:disabled {
+
+.btn-blue:disabled {
   background: var(--blue-light);
   cursor: default;
 }
 
-.btn--pink {
+.btn-pink {
   background: var(--pink);
 }
-.btn--pink:hover {
+
+.btn-pink:hover {
   background: var(--pink-dark);
 }
-.btn--pink:active {
+
+.btn-pink:active {
   background: #b02d82;
 }
-.btn--pink:focus-visible {
+
+.btn-pink:focus-visible {
   border-color: var(--blue-light);
 }
-.btn--pink:disabled {
+
+.btn-pink:disabled {
   background: var(--pink-light);
   cursor: default;
 }
@@ -66,23 +77,30 @@
   font-size: 16px;
   font-weight: 500;
   color: var(--text-normal);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
   outline: none;
 }
+
 .btn-text:hover {
   background: var(--bg-soft);
   color: var(--blue);
 }
+
 .btn-text:active {
   background: #e3ebf7;
 }
+
 .btn-text:focus-visible {
   box-shadow: inset 0 0 0 2px var(--blue-light);
 }
-.btn-text--pink {
+
+.btn-text-pink {
   color: var(--pink);
 }
-.btn-text--pink:hover {
+
+.btn-text-pink:hover {
   color: var(--pink-dark);
 }
 
@@ -93,18 +111,21 @@
   gap: 0;
 }
 
-.qty__btn {
+.qty-btn {
   position: relative;
   width: 32px;
   height: 32px;
   border-radius: 4px;
   background: var(--field);
   color: var(--blue);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
   outline: none;
 }
-.qty__btn::before,
-.qty__btn::after {
+
+.qty-btn::before,
+.qty-btn::after {
   content: '';
   position: absolute;
   left: 50%;
@@ -113,31 +134,37 @@
   height: 2px;
   margin: -1px 0 0 -7px;
   border-radius: 2px;
-  background: currentColor;
+  background: currentcolor;
 }
-.qty__btn--plus::after {
+
+.qty-btn-plus::after {
   transform: rotate(90deg);
 }
-.qty__btn--minus::after {
+
+.qty-btn-minus::after {
   display: none;
 }
-.qty__btn:hover {
+
+.qty-btn:hover {
   background: var(--blue);
   color: var(--white);
 }
-.qty__btn:active {
+
+.qty-btn:active {
   background: var(--blue-dark);
 }
-.qty__btn:focus-visible {
+
+.qty-btn:focus-visible {
   box-shadow: 0 0 0 2px var(--blue-light);
 }
-.qty__btn:disabled {
+
+.qty-btn:disabled {
   background: var(--bg-soft);
   color: var(--blue-light);
   cursor: default;
 }
 
-.qty__value {
+.qty-value {
   min-width: 66px;
   text-align: center;
   font-size: 20px;
@@ -165,17 +192,19 @@
   height: 0;
 }
 
-.checkbox__box {
+.checkbox-box {
   flex: none;
   position: relative;
   width: 20px;
   height: 20px;
   border-radius: 4px;
   background: var(--field);
-  transition: background-color 0.15s, box-shadow 0.15s;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
 }
 
-.checkbox__box::after {
+.checkbox-box::after {
   content: '';
   position: absolute;
   left: 7px;
@@ -191,25 +220,32 @@
 .checkbox:hover {
   background: var(--bg-soft);
 }
-.checkbox:hover .checkbox__box {
+
+.checkbox:hover .checkbox-box {
   background: #d7dce3;
 }
-.checkbox input:checked + .checkbox__box {
+
+.checkbox input:checked + .checkbox-box {
   background: var(--blue);
 }
-.checkbox input:checked + .checkbox__box::after {
+
+.checkbox input:checked + .checkbox-box::after {
   opacity: 1;
 }
-.checkbox:hover input:checked + .checkbox__box {
-  background: var(--blue-dark);
-}
-.checkbox input:focus-visible + .checkbox__box {
+
+.checkbox input:focus-visible + .checkbox-box {
   box-shadow: 0 0 0 2px var(--blue-light);
 }
-.checkbox input:disabled + .checkbox__box {
+
+.checkbox input:disabled + .checkbox-box {
   background: var(--bg-soft);
 }
-.checkbox--disabled {
+
+.checkbox:hover input:checked + .checkbox-box {
+  background: var(--blue-dark);
+}
+
+.checkbox-disabled {
   color: var(--text-light);
   cursor: default;
 }
@@ -234,17 +270,19 @@
   height: 0;
 }
 
-.radio__circle {
+.radio-circle {
   flex: none;
   position: relative;
   width: 20px;
   height: 20px;
   border-radius: 50%;
   background: var(--field);
-  transition: background-color 0.15s, box-shadow 0.15s;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
 }
 
-.radio__circle::after {
+.radio-circle::after {
   content: '';
   position: absolute;
   inset: 5px;
@@ -256,18 +294,22 @@
 .radio:hover {
   background: var(--bg-soft);
 }
-.radio:hover .radio__circle {
+
+.radio:hover .radio-circle {
   background: #d7dce3;
 }
-.radio input:checked + .radio__circle,
-.radio:hover input:checked + .radio__circle {
+
+.radio input:focus-visible + .radio-circle {
+  box-shadow: 0 0 0 2px var(--blue-light);
+}
+
+.radio input:checked + .radio-circle,
+.radio:hover input:checked + .radio-circle {
   background: var(--blue);
 }
-.radio input:checked + .radio__circle::after {
+
+.radio input:checked + .radio-circle::after {
   opacity: 1;
-}
-.radio input:focus-visible + .radio__circle {
-  box-shadow: 0 0 0 2px var(--blue-light);
 }
 
 /* ===== Текстовое поле ===== */
@@ -278,18 +320,18 @@
   width: 286px;
 }
 
-.field__label {
+.field-label {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-dark);
 }
 
-.field__required {
+.field-required {
   margin-left: 4px;
   color: var(--pink);
 }
 
-.field__input {
+.field-input {
   width: 100%;
   height: 48px;
   padding: 0 20px;
@@ -298,45 +340,48 @@
   background: var(--field);
   font-size: 16px;
   outline: none;
-  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s;
 }
 
-.field__input::placeholder {
+.field-input::placeholder {
   color: var(--text-ultralight);
 }
 
-.field__input:hover {
+.field-input:hover {
   border-color: var(--blue-light);
 }
 
-.field__input:focus {
+.field-input:focus {
   border-color: var(--blue-light);
   background: var(--bg-soft);
   box-shadow: inset 0 0 0 1px var(--blue-light);
 }
 
-.field:focus-within .field__label {
+.field:focus-within .field-label {
   color: var(--blue);
 }
 
-.field__input:disabled {
+.field-input:disabled {
   background: var(--bg-soft);
   color: var(--text-ultralight);
   border-color: transparent;
 }
 
-.field--error .field__input {
+.field-error .field-input {
   border-color: var(--pink);
   box-shadow: inset 0 0 0 1px var(--pink);
 }
 
-.field__helper {
+.field-helper {
   min-height: 21px;
   font-size: 14px;
   color: var(--text-light);
 }
 
-.field--error .field__helper {
+.field-error .field-helper {
   color: var(--pink);
 }
 
@@ -346,7 +391,7 @@
   width: 286px;
 }
 
-.select__control {
+.select-control {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -358,43 +403,45 @@
   background: var(--field);
   font-size: 16px;
   text-align: left;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
   outline: none;
 }
 
-.select__control:hover {
+.select-control:hover {
   border-color: var(--blue-light);
 }
 
-.select__control:focus-visible {
+.select-control:focus-visible {
   border-color: var(--blue-light);
   box-shadow: inset 0 0 0 1px var(--blue-light);
 }
 
-.select__value--placeholder {
+.select-value-placeholder {
   color: var(--text-ultralight);
 }
 
-.select--filled .select__control {
+.select-filled .select-control {
   background: var(--bg-soft);
 }
 
-.select--open .select__control {
+.select-open .select-control {
   border-color: var(--blue-light);
   background: var(--bg-soft);
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
-.select__arrow {
+.select-arrow {
   color: var(--blue);
   transition: transform 0.15s;
 }
 
-.select--open .select__arrow {
+.select-open .select-arrow {
   transform: rotate(180deg);
 }
 
-.select__list {
+.select-list {
   position: absolute;
   z-index: 20;
   left: 0;
@@ -407,7 +454,7 @@
   background: var(--bg-soft);
 }
 
-.select__option {
+.select-option {
   display: block;
   width: 100%;
   padding: 12px 20px;
@@ -416,12 +463,12 @@
   outline: none;
 }
 
-.select__option:hover,
-.select__option--active {
+.select-option:hover,
+.select-option-active {
   background: var(--line);
 }
 
-.select__option--selected {
+.select-option-selected {
   color: var(--blue);
 }
 
@@ -437,7 +484,7 @@
   pointer-events: none;
 }
 
-.labels--inline {
+.labels-inline {
   position: static;
   flex-direction: row;
   pointer-events: auto;
@@ -454,11 +501,11 @@
   color: var(--white);
 }
 
-.label--new {
+.label-new {
   background: var(--green);
 }
 
-.label--hit {
+.label-hit {
   background: var(--pink);
 }
 
@@ -481,19 +528,25 @@
   height: 40px;
   border-radius: 50%;
   color: var(--blue);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
   outline: none;
 }
+
 .arrow-btn:hover {
   background: var(--bg-soft);
   color: var(--blue-dark);
 }
+
 .arrow-btn:active {
   background: #e3ebf7;
 }
+
 .arrow-btn:focus-visible {
   box-shadow: inset 0 0 0 2px var(--blue-light);
 }
+
 .arrow-btn:disabled {
   color: var(--line);
   background: none;
@@ -513,32 +566,33 @@
   border-radius: 6px;
   font-size: 16px;
   color: var(--blue);
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
   outline: none;
 }
 
-.chip:not(.chip--active) {
+.chip:not(.chip-active) {
   padding: 0 8px;
   text-decoration: underline dashed;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
-.chip:not(.chip--active):hover {
+.chip:focus-visible {
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+.chip:not(.chip-active):hover {
   background: var(--bg-soft);
 }
 
-.chip--active {
+.chip-active {
   background: var(--blue-light);
   color: var(--white);
   cursor: pointer;
 }
 
-.chip--active:hover {
+.chip-active:hover {
   background: #6f9cfb;
 }
-
-.chip:focus-visible {
-  box-shadow: 0 0 0 2px var(--blue);
-}
-

@@ -1,16 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Checkbox, QtyControl } from '../../components/Controls.jsx';
-import { CloseIcon } from '../../components/Icons.jsx';
+import {useEffect, useMemo, useState} from 'react';
+import {Link, useNavigate} from 'react-router-dom';
+import {Checkbox, QtyControl} from '../../components/Controls.jsx';
+import {CloseIcon} from '../../components/Icons.jsx';
 import Modal from '../../components/Modal.jsx';
-import { useCart } from '../../context/CartContext.jsx';
-import { useGoods } from '../../context/GoodsContext.jsx';
-import { formatPrice, goodsCount } from '../../utils/format.js';
+import {useCart} from '../../context/CartContext.jsx';
+import {useGoods} from '../../context/GoodsContext.jsx';
+import {formatPrice, goodsCount} from '../../utils/format.js';
 import OrderForm from './OrderForm.jsx';
 
 export default function CartTab() {
   const cart = useCart();
-  const { goods, loading, error } = useGoods();
+  const {goods, loading, error} = useGoods();
   const [selected, setSelected] = useState(() => new Set());
   const [confirm, setConfirm] = useState(null); // { ids, text }
   const [placedOrder, setPlacedOrder] = useState(null);
@@ -19,7 +19,7 @@ export default function CartTab() {
   const lines = useMemo(() => {
     const byId = new Map(goods.map((g) => [String(g.id), g]));
     return Object.entries(cart.items)
-      .map(([id, qty]) => ({ good: byId.get(id), qty }))
+      .map(([id, qty]) => ({good: byId.get(id), qty}))
       .filter((l) => l.good);
   }, [cart.items, goods]);
 
@@ -39,22 +39,28 @@ export default function CartTab() {
   const toggleOne = (id) => (checked) =>
     setSelected((prev) => {
       const next = new Set(prev);
-      if (checked) next.add(id);
-      else next.delete(id);
+      if (checked) {
+        next.add(id);
+      } else {
+        next.delete(id);
+      }
       return next;
     });
 
-  const toggleAll = (checked) => setSelected(checked ? new Set(lines.map((l) => l.good.id)) : new Set());
+  const toggleAll = (checked) =>
+    setSelected(checked ? new Set(lines.map((l) => l.good.id)) : new Set());
 
   const askRemove = (ids) => {
-    if (!ids.length) return;
+    if (!ids.length) {
+      return;
+    }
     const text =
       ids.length === 1
         ? `Вы действительно хотите удалить ${lines.find((l) => l.good.id === ids[0])?.good.name}?`
         : ids.length === lines.length
           ? 'Вы действительно хотите удалить все товары из корзины?'
           : `Вы действительно хотите удалить выбранные товары (${ids.length})?`;
-    setConfirm({ ids, text });
+    setConfirm({ids, text});
   };
 
   const doRemove = () => {
@@ -62,18 +68,25 @@ export default function CartTab() {
     setConfirm(null);
   };
 
-  if (loading) return <p className="page-loader">Загружаем корзину…</p>;
-  if (error) return <p className="page-error">{error}</p>;
+  if (loading) {
+    return <p className="page-loader">Загружаем корзину…</p>;
+  }
+  if (error) {
+    return <p className="page-error">{error}</p>;
+  }
 
   if (lines.length === 0) {
     return (
       <>
         <div className="cart-empty">
-          <img src="images/empty-cart.png" alt="" className="cart-empty__img" />
-          <h2 className="cart-empty__title">Пока пусто</h2>
-          <p className="cart-empty__text">Ознакомьтесь с новинками и хитами на главной или найдите нужное в каталоге</p>
-          <div className="cart-empty__actions">
-            <Link to="/catalog" className="btn btn--blue">
+          <img src="images/empty-cart.png" alt="" className="cart-empty-img" />
+          <h2 className="cart-empty-title">Пока пусто</h2>
+          <p className="cart-empty-text">
+            Ознакомьтесь с новинками и хитами на главной или найдите нужное в
+            каталоге
+          </p>
+          <div className="cart-empty-actions">
+            <Link to="/catalog" className="btn btn-blue">
               Перейти в каталог
             </Link>
             <Link to="/" className="btn-text">
@@ -81,7 +94,12 @@ export default function CartTab() {
             </Link>
           </div>
         </div>
-        {placedOrder && <SuccessModal order={placedOrder} onClose={() => setPlacedOrder(null)} />}
+        {placedOrder && (
+          <SuccessModal
+            order={placedOrder}
+            onClose={() => setPlacedOrder(null)}
+          />
+        )}
       </>
     );
   }
@@ -95,29 +113,38 @@ export default function CartTab() {
           <Checkbox checked={allSelected} onChange={toggleAll}>
             Выбрать все
           </Checkbox>
-          <button type="button" className="cart-delete" onClick={() => askRemove(selectedIds)} disabled={!selectedIds.length}>
+          <button
+            type="button"
+            className="cart-delete"
+            onClick={() => askRemove(selectedIds)}
+            disabled={!selectedIds.length}
+          >
             <CloseIcon size={12} />
-            {allSelected ? 'Удалить все' : selectedIds.length ? `Удалить выбранные (${selectedIds.length})` : 'Удалить выбранные'}
+            {allSelected
+              ? 'Удалить все'
+              : selectedIds.length
+                ? `Удалить выбранные (${selectedIds.length})`
+                : 'Удалить выбранные'}
           </button>
         </div>
 
         <ul>
-          {lines.map(({ good, qty }) => (
+          {lines.map(({good, qty}) => (
             <li key={good.id} className="cart-item">
-              <div className="cart-item__check">
+              <div className="cart-item-check">
                 <Checkbox
                   checked={selected.has(good.id)}
                   onChange={toggleOne(good.id)}
                   aria-label={`Выбрать: ${good.name}`}
                 />
               </div>
-              <div className="cart-item__img">
+              <div className="cart-item-img">
                 <img src={good.image} alt="" />
               </div>
-              <p className="cart-item__name clamp-2" title={good.name}>
+              <p className="cart-item-name clamp-2" title={good.name}>
                 {good.name}
               </p>
-              <div className="cart-item__qty">
+              <div className="cart-item-qty">
                 <QtyControl
                   value={qty}
                   min={1}
@@ -126,11 +153,19 @@ export default function CartTab() {
                   onDecrement={() => cart.decrement(good.id)}
                 />
               </div>
-              <p className="cart-item__price">
+              <p className="cart-item-price">
                 {formatPrice(good.price * qty)}
-                {qty > 1 && <span className="cart-item__unit">{formatPrice(good.price)} за шт.</span>}
+                {qty > 1 && (
+                  <span className="cart-item-unit">
+                    {formatPrice(good.price)} за шт.
+                  </span>
+                )}
               </p>
-              <button type="button" className="cart-delete cart-item__remove" onClick={() => askRemove([good.id])}>
+              <button
+                type="button"
+                className="cart-delete cart-item-remove"
+                onClick={() => askRemove([good.id])}
+              >
                 <CloseIcon size={12} />
                 Удалить
               </button>
@@ -139,7 +174,7 @@ export default function CartTab() {
         </ul>
 
         <div className="cart-total">
-          <p className="cart-total__value">
+          <p className="cart-total-value">
             {goodsCount(totalCount)} на {formatPrice(totalPrice)}
           </p>
         </div>
@@ -158,14 +193,18 @@ export default function CartTab() {
 
       {confirm && (
         <Modal onClose={() => setConfirm(null)} labelledBy="confirm-title">
-          <h2 className="dialog__title" id="confirm-title">
+          <h2 className="dialog-title" id="confirm-title">
             {confirm.text}
           </h2>
-          <div className="dialog__actions">
-            <button type="button" className="btn-text btn-text--pink" onClick={() => setConfirm(null)}>
+          <div className="dialog-actions">
+            <button
+              type="button"
+              className="btn-text btn-text-pink"
+              onClick={() => setConfirm(null)}
+            >
               Отмена
             </button>
-            <button type="button" className="btn btn--blue" onClick={doRemove}>
+            <button type="button" className="btn btn-blue" onClick={doRemove}>
               Да, удалить
             </button>
           </div>
@@ -175,19 +214,26 @@ export default function CartTab() {
   );
 }
 
-function SuccessModal({ order, onClose }) {
+function SuccessModal({order, onClose}) {
   const navigate = useNavigate();
   return (
     <Modal onClose={onClose} labelledBy="success-title">
-      <img src="images/success.png" alt="" width="79" height="55" className="dialog__icon" />
-      <h2 className="dialog__title" id="success-title">
+      <img
+        src="images/success.png"
+        alt=""
+        width="79"
+        height="55"
+        className="dialog-icon"
+      />
+      <h2 className="dialog-title" id="success-title">
         Спасибо, ваш заказ успешно оформлен!
       </h2>
-      <p className="dialog__text">
+      <p className="dialog-text">
         Номер заказа {order.id}.<br />
-        Мы свяжемся с вами в течение 10 минут, чтобы уточнить удобное для вас время доставки
+        Мы свяжемся с вами в течение 10 минут, чтобы уточнить удобное для вас
+        время доставки
       </p>
-      <div className="dialog__actions">
+      <div className="dialog-actions">
         <button
           type="button"
           className="btn-text"
@@ -198,7 +244,7 @@ function SuccessModal({ order, onClose }) {
         >
           Отследить в личном кабинете
         </button>
-        <button type="button" className="btn btn--blue" onClick={onClose}>
+        <button type="button" className="btn btn-blue" onClick={onClose}>
           Ок
         </button>
       </div>

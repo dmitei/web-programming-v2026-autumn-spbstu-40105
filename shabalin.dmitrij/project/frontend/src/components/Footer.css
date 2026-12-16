@@ -5,35 +5,35 @@
   color: var(--blue-pale);
 }
 
-.footer__inner {
+.footer-inner {
   position: relative;
   display: flex;
   align-items: flex-start;
   padding-top: 40px;
 }
 
-.footer__brand {
+.footer-brand {
   width: 644px;
 }
 
-.footer__logo {
+.footer-logo {
   font-size: 24px;
   font-weight: 600;
   line-height: 1.5;
   color: var(--blue-pale);
 }
 
-.footer__logo:hover {
+.footer-logo:hover {
   color: var(--white);
 }
 
-.footer__tagline {
+.footer-tagline {
   margin-top: 4px;
   font-size: 16px;
   color: var(--blue-light);
 }
 
-.footer__link {
+.footer-link {
   display: inline-block;
   margin-top: 6px;
   font-size: 14px;
@@ -42,17 +42,17 @@
   text-underline-offset: 3px;
 }
 
-.footer__link:hover {
+.footer-link:hover {
   color: var(--white);
 }
 
-.footer__copy {
+.footer-copy {
   margin-top: 6px;
   font-size: 16px;
   color: var(--blue-light);
 }
 
-.footer__phone {
+.footer-phone {
   display: inline-flex;
   align-items: center;
   gap: 16px;
@@ -64,33 +64,35 @@
   border-radius: 6px;
 }
 
-.footer__phone img {
+.footer-phone img {
   width: 24px;
   height: auto;
 }
 
-.footer__phone:hover {
+.footer-phone:hover {
   color: var(--white);
 }
 
-.footer__socials {
+.footer-socials {
   display: flex;
   gap: 20px;
   margin-left: auto;
 }
 
-.footer__social {
+.footer-social {
   display: block;
   border-radius: 8px;
-  transition: transform 0.15s, opacity 0.15s;
+  transition:
+    transform 0.15s,
+    opacity 0.15s;
 }
 
-.footer__social:hover {
+.footer-social:hover {
   opacity: 0.85;
   transform: translateY(-2px);
 }
 
-.footer__social:focus-visible {
+.footer-social:focus-visible {
   outline: 2px solid var(--blue-light);
   outline-offset: 2px;
 }
